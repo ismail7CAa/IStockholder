@@ -1,0 +1,47 @@
+== clean ==
+prices rows: 1000  dup (asset_id,date_utc): 0
+prices range: 2024-03-09 00:00:00+00:00 -> 2026-12-03 00:00:00+00:00
+news rows:   25  dup item_id: 0
+
+== raw snapshots ==
+raw JSON: 3   raw XML: 4
+  raw/bitstamp_btceur/2026/12/04/20261204T135445.737090Z-61a39ed1.json: 1000 candles 2024-03-09 -> 2026-12-03
+  raw/bitstamp_btceur/2026/12/04/20261204T135446.404157Z-9f0f952a.json: 7 candles 2026-11-27 -> 2026-12-03
+  raw/bitstamp_btceur/2026/12/04/20261204T135526.690182Z-59a4decb.json: 7 candles 2026-11-27 -> 2026-12-03
+  raw/coindesk_rss/2026/12/04/20261204T135445.737090Z-44496ea9.xml
+  raw/coindesk_rss/2026/12/04/20261204T135446.404157Z-8f0928b8.xml
+  raw/coindesk_rss/2026/12/04/20261204T135526.336217Z-ca0bd451.xml
+  raw/coindesk_rss/2026/12/04/20261204T135526.690182Z-01b5c475.xml
+
+== freshness.json ==
+{
+  "feeds": {
+    "news": {
+      "error": null,
+      "is_stale": false,
+      "last_attempt_at_utc": "2026-12-04T13:55:26.690182+00:00",
+      "last_success_at_utc": "2026-12-04T13:55:26.690182+00:00",
+      "latest_published_at": "2026-12-04T13:32:32+00:00",
+      "new_items": 0,
+      "poll_succeeded": true,
+      "raw_path": "/tmp/tmp.gVI8HgN08W/raw/coindesk_rss/2026/12/04/20261204T135526.690182Z-01b5c475.xml",
+      "refresh_due": true,
+      "rows": 25
+    },
+    "prices": {
+      "error": null,
+      "fetched_rows": 7,
+      "first_date": "2024-03-09",
+      "gaps": [],
+      "is_stale": false,
+      "last_attempt_at_utc": "2026-12-04T13:55:26.690182+00:00",
+      "last_date": "2026-12-03",
+      "last_success_at_utc": "2026-12-04T13:55:26.690182+00:00",
+      "poll_succeeded": true,
+      "raw_path": "/tmp/tmp.gVI8HgN08W/raw/bitstamp_btceur/2026/12/04/20261204T135526.690182Z-59a4decb.json",
+      "refresh_due": true,
+      "rows": 1000
+    }
+  },
+  "generated_at_utc": "2026-12-04T13:55:26.690182+00:00"
+}
