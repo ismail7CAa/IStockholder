@@ -84,7 +84,7 @@ def test_price_failure_does_not_reupload_prices(azure):
     store, apis, settings = azure
     run_with_blob_store(store, settings, now=SEED_NOW)
     prices_before = store.blobs[(CLEAN, "prices.parquet")]
-    last_success = store.freshness()["prices"]["last_success_at_utc"]
+    last_success = store.freshness()["feeds"]["prices"]["last_success_at_utc"]
     store.uploads.clear()
 
     apis.price_error = httpx.ReadTimeout("simulated timeout")
@@ -94,21 +94,21 @@ def test_price_failure_does_not_reupload_prices(azure):
     assert status["feeds"]["prices"]["poll_succeeded"] is False
     assert (CLEAN, "prices.parquet") not in store.uploads
     assert store.blobs[(CLEAN, "prices.parquet")] == prices_before
-    assert store.freshness()["prices"]["last_success_at_utc"] == last_success
+    assert store.freshness()["feeds"]["prices"]["last_success_at_utc"] == last_success
     assert set(store.parquet("news.parquet")["item_id"]) == {"a", "c"}
 
 
 def test_news_only_run_leaves_price_blobs_alone(azure):
     store, _, settings = azure
     run_with_blob_store(store, settings, now=SEED_NOW)
-    prices_status = store.freshness()["prices"]
+    prices_status = store.freshness()["feeds"]["prices"]
     store.uploads.clear()
 
     run_with_blob_store(store, settings, now=SEED_NOW + timedelta(hours=1), feeds=("news",))
 
     assert all(not name.startswith("bitstamp_btceur/") for _, name in store.uploads)
     assert (CLEAN, "prices.parquet") not in store.uploads
-    assert store.freshness()["prices"] == prices_status
+    assert store.freshness()["feeds"]["prices"] == prices_status
 
 
 # ---------------------------------------------------------------- CLI / settings
